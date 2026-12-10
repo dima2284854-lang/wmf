@@ -54,37 +54,97 @@
         android:clipToPadding="false"
         android:padding="12dp" />
 
+    <!-- Обычная панель ввода -->
     <LinearLayout
+        android:id="@+id/inputRow"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="#1E293B"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="10dp">
+        android:padding="8dp">
+
+        <ImageButton
+            android:id="@+id/videoButton"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Отправить видео"
+            android:src="@drawable/ic_video" />
 
         <EditText
             android:id="@+id/messageInput"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginHorizontal="4dp"
             android:layout_weight="1"
             android:background="#0F172A"
             android:hint="Сообщение..."
-            android:imeOptions="actionSend"
             android:inputType="textCapSentences|textMultiLine"
             android:maxLength="2000"
             android:maxLines="4"
-            android:padding="12dp"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="10dp"
             android:textColor="#F8FAFC"
             android:textColorHint="#64748B"
             android:textSize="15sp" />
 
-        <Button
+        <ImageButton
+            android:id="@+id/micButton"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginEnd="4dp"
+            android:backgroundTint="#334155"
+            android:contentDescription="Записать голосовое"
+            android:src="@drawable/ic_mic" />
+
+        <ImageButton
             android:id="@+id/sendButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
             android:backgroundTint="#3B82F6"
-            android:text="Отпр."
+            android:contentDescription="Отправить"
+            android:src="@drawable/ic_send" />
+    </LinearLayout>
+
+    <!-- Панель записи голосового сообщения -->
+    <LinearLayout
+        android:id="@+id/recordingRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#1E293B"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="10dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/recordTimerText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:paddingStart="8dp"
+            android:text="● Запись: 0:00"
+            android:textColor="#EF4444"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/cancelRecordButton"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginEnd="8dp"
+            android:backgroundTint="#334155"
+            android:text="Отмена"
+            android:textAllCaps="false"
+            android:textColor="#F8FAFC" />
+
+        <Button
+            android:id="@+id/sendRecordButton"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:backgroundTint="#22C55E"
+            android:text="Отправить"
             android:textAllCaps="false"
             android:textColor="#FFFFFF" />
     </LinearLayout>
